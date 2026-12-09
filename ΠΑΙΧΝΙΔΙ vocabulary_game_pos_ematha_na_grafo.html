@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ΒΑΣΙΚΟ ΛΕΞΙΛΟΓΙΟ ΜΑΘΗΜΑΤΟΣ: «ΠΩΣ ΕΜΑΘΑ ΝΑ ΓΡΑΦΩ»</title>
+<style>
+:root{--navy:#12345b;--blue:#2878c8;--sky:#eaf5ff;--gold:#f2b632;--ink:#17263d;--pink:#f8dce9;--green:#dff3df;--paper:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#dff1ff,#fff5d9 55%,#e8f7e9);min-height:100vh}
+header{padding:24px 16px 18px;text-align:center;background:linear-gradient(120deg,#153c70,#267cc4);color:white;border-bottom:6px solid var(--gold)}
+header h1{margin:0 auto;max-width:1000px;font-size:clamp(1.35rem,3vw,2.4rem);line-height:1.2;text-shadow:0 2px 3px #102b4c}
+header p{margin:10px 0 0;font-size:1.05rem}
+.wrap{max-width:1120px;margin:20px auto;padding:0 14px 36px}
+.panel{background:#ffffffed;border:2px solid #d5e5f4;border-radius:20px;padding:18px;box-shadow:0 8px 22px #24466a18;margin-bottom:16px}
+h2{margin:0 0 12px;color:var(--navy)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+label{font-weight:700;display:block;margin-bottom:6px}
+select,input{font:inherit;padding:11px;border:2px solid #b9d1e7;border-radius:11px;width:100%;background:white}
+button{font:inherit;font-weight:800;border:0;border-radius:13px;padding:12px 18px;cursor:pointer;background:var(--blue);color:white;box-shadow:0 3px 0 #174c83;transition:.15s}
+button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:#60758b;box-shadow:0 3px 0 #3c4c5b}
+button.gold{background:#e5a51b;box-shadow:0 3px 0 #a8730e;color:#2d260e}
+button.green{background:#26965b;box-shadow:0 3px 0 #17643b}
+.topline{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pill{display:inline-block;background:#e8f2ff;color:#174b80;border-radius:999px;padding:7px 12px;font-weight:800}
+.scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}
+.score{background:#f0f7ff;border:1px solid #d1e4f6;border-radius:14px;padding:12px;text-align:center}
+.score strong{display:block;font-size:1.55rem;color:#155a9d}
+.gamegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.column h3{margin:0 0 10px;color:#234d76}
+.tile{border:2px solid #c9dced;border-radius:13px;padding:12px;margin:9px 0;background:#f8fbff;min-height:58px;display:flex;align-items:center;gap:10px;cursor:grab;user-select:none;touch-action:pan-y}
+.tile.word{font-weight:900;color:#153e68;background:#eef6ff}
+.tile.definition{background:#fffaf0;border-color:#ead9af}
+.tile.dragging{opacity:.45}
+.tile.selected{outline:4px solid #f3c24f;background:#fff3c9}
+.tile.matched{background:#e2f5e5;border-color:#68b77a;cursor:default}
+.tile.wrong{animation:shake .25s 2;border-color:#d94b4b}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.num{width:28px;height:28px;display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#286eb1;color:white;font-weight:900}
+.dropHint{font-size:.9rem;color:#61758a;margin:0 0 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.feedback{font-weight:800;min-height:28px;margin-top:12px}
+.hidden{display:none!important}
+.roundintro{text-align:center;background:#fff7dd;border:1px dashed #e2b43b;padding:12px;border-radius:14px;margin-bottom:12px}
+.teamrow{display:flex;gap:10px;flex-wrap:wrap}
+.teamcard{flex:1;min-width:145px;background:#f6f9ff;border:2px solid #d3e2f0;border-radius:14px;padding:12px;text-align:center}
+.teamcard.active{border-color:#e4aa22;background:#fff5d6}
+.bigresult{text-align:center;padding:20px}
+.bigresult .emoji{font-size:3.5rem}
+.small{font-size:.9rem;color:#60758b}
+footer{text-align:center;color:#59728b;padding:10px}
+@media(max-width:720px){.gamegrid{grid-template-columns:1fr}.tile{min-height:54px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ΒΑΣΙΚΟ ΛΕΞΙΛΟΓΙΟ ΜΑΘΗΜΑΤΟΣ<br>«ΠΩΣ ΕΜΑΘΑ ΝΑ ΓΡΑΦΩ»</h1>
+  <p>Παιχνίδι γνώσεων • ΣΤ΄ Δημοτικού → Γυμνάσιο</p>
+</header>
+<div class="wrap">
+  <section class="panel" id="setup">
+    <h2>🎯 Επίλεξε τρόπο παιχνιδιού</h2>
+    <div class="controls">
+      <div><label for="mode">Τρόπος παιχνιδιού</label><select id="mode"><option value="solo">Ατομικό παιχνίδι</option><option value="teams">Ομαδικός διαγωνισμός</option></select></div>
+      <div><label for="rounds">Δοκιμασία</label><select id="rounds"><option value="mix">Μικτό πρωτάθλημα (3 γύροι)</option><option value="match">1. Αντιστοίχιση λέξεων</option><option value="meaning">2. Βρες τη σωστή σημασία</option><option value="sentence">3. Συμπλήρωσε τη λέξη</option></select></div>
+      <div><label for="teamCount">Ομάδες</label><select id="teamCount"><option value="2">2 ομάδες</option><option value="3">3 ομάδες</option><option value="4">4 ομάδες</option></select></div>
+      <div><label for="playerName">Όνομα παίκτη (προαιρετικό)</label><input id="playerName" placeholder="π.χ. Μαρία"></div>
+    </div>
+    <div class="actions"><button id="startBtn">🚀 Ξεκινάμε!</button><button class="secondary" id="soundBtn" aria-pressed="true">🔊 Ήχος: ενεργός</button></div>
+    <p class="small">Στην αντιστοίχιση, σύρε μια λέξη πάνω στη σωστή σημασία. Σε οθόνη αφής, μπορείς να πατήσεις πρώτα τη λέξη και μετά τη σημασία.</p>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="topline"><span class="pill" id="roundLabel">Γύρος 1</span><span class="pill" id="turnLabel">Παίκτης</span><span class="pill" id="timer">⏱ 60″</span></div>
+    <div class="scoreboard" id="scoreboard"></div>
+    <div class="roundintro" id="roundIntro">Σύρε και άφησε κάθε λέξη στη σωστή σημασία.</div>
+    <div id="matchArea" class="gamegrid">
+      <div class="column"><h3>📝 Λέξεις / Εκφράσεις</h3><p class="dropHint">Σύρε μια λέξη στη σωστή σημασία.</p><div id="words"></div></div>
+      <div class="column"><h3>💡 Σημασίες</h3><p class="dropHint">Άφησε εδώ τη λέξη ή πάτησε για αντιστοίχιση.</p><div id="defs"></div></div>
+    </div>
+    <div id="quizArea" class="hidden"></div>
+    <div id="sentenceArea" class="hidden"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions"><button id="nextBtn" class="gold hidden">Επόμενος γύρος ➜</button><button id="restartBtn" class="secondary">↻ Νέα παρτίδα</button></div>
+  </section>
+  <section class="panel hidden" id="result">
+    <div class="bigresult"><div class="emoji">🏆</div><h2>Ολοκληρώθηκε ο διαγωνισμός!</h2><div id="finalScores"></div><button id="againBtn">Παίξε ξανά</button></div>
+  </section>
+  <footer>Μάθε τις λέξεις, ανακάλυψε τις σημασίες και γίνε πρωταθλητής του λεξιλογίου!</footer>
+</div>
+<script>
+const vocab=[
+ ["αναγνωρίζω","Καταλαβαίνω και ξεχωρίζω κάτι που βλέπω."],
+ ["συνδυάζω","Ενώνω διαφορετικά στοιχεία μεταξύ τους."],
+ ["επαναστάτησα","Έκανα έντονη αντίδραση και αρνήθηκα να υπακούσω."],
+ ["συμβιβάζομαι","Αποδέχομαι μια κατάσταση, ακόμη κι αν δεν συμφωνώ απόλυτα."],
+ ["μιμούμαι","Αντιγράφω τη συμπεριφορά ή τις κινήσεις κάποιου."],
+ ["υπαγορεύω","Λέω κάτι προφορικά, ώστε κάποιος άλλος να το γράψει."],
+ ["ορνιθοσκαλίσματα","Άσχημα, δυσανάγνωστα γράμματα."],
+ ["ερωταποκρίσεις","Ερωτήσεις και απαντήσεις."],
+ ["έμπνευση","Ξαφνική δημιουργική ιδέα."],
+ ["ζήλος","Μεγάλη προθυμία και ενθουσιασμός για κάτι."],
+ ["ξετρυπώνω","Ανακαλύπτω κάτι που ήταν κρυμμένο."],
+ ["ιερογλυφικά","Σύστημα γραφής με σύμβολα και εικόνες· στο κείμενο αναφέρεται χιουμοριστικά στα δυσανάγνωστα γραπτά."]
+];
+const sentenceQs=[
+ {q:"Η ξαφνική δημιουργική ιδέα που μου ήρθε ήταν μια ________.",a:"έμπνευση",opts:["έμπνευση","ζήλος","ερωταποκρίσεις"]},
+ {q:"Όταν λέω κάτι προφορικά για να το γράψει κάποιος άλλος, του το ________.",a:"υπαγορεύω",opts:["συνδυάζω","υπαγορεύω","μιμούμαι"]},
+ {q:"Οι ερωτήσεις και οι απαντήσεις λέγονται ________.",a:"ερωταποκρίσεις",opts:["ορνιθοσκαλίσματα","ερωταποκρίσεις","ιερογλυφικά"]},
+ {q:"Με μεγάλο ________ συνέχισε την προσπάθειά του.",a:"ζήλο",opts:["ζήλο","συμβιβάζομαι","αναγνωρίζω"]},
+ {q:"Προσπαθώ να ________ τα γράμματα και να σχηματίσω λέξεις.",a:"συνδυάζω",opts:["ξετρυπώνω","συνδυάζω","επαναστάτησα"]}
+];
+let mode="solo",roundType="match",teams=[],active=0,round=0,score=0,matched=0,selected=null,timeLeft=60,timerId=null,sound=true,dragged=null,usedSentences=[];
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function beep(freq=650,dur=.12){if(!sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.start();o.stop(c.currentTime+dur);o.onended=()=>c.close()}catch(e){}}
+function setupTeams(){mode=$("mode").value;teams=mode==="solo"?[{$name:$("playerName").value.trim()||"Παίκτης",score:0}]:Array.from({length:+$("teamCount").value},(_,i)=>({$name:`Ομάδα ${i+1}`,score:0}));active=0;round=0;score=0}
+function renderScores(){ $("scoreboard").innerHTML=teams.map((t,i)=>`<div class="score ${i===active?"teamcard active":""}"><span>${t.$name}</span><strong>${t.score}</strong><small>βαθμοί</small></div>`).join("");$("turnLabel").textContent=mode==="solo"?teams[0].$name:`Σειρά: ${teams[active].$name}`;}
+function start(){clearInterval(timerId);setupTeams();$("setup").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");const choice=$("rounds").value;roundType=choice;round=0;usedSentences=[];startRound();}
+function currentType(){if(roundType!=="mix")return roundType;return ["match","meaning","sentence"][round]}
+function startRound(){clearInterval(timerId);timeLeft=60;matched=0;selected=null;$("timer").textContent="⏱ 60″";$("feedback").textContent="";$("nextBtn").classList.add("hidden");$("roundLabel").textContent=`Γύρος ${round+1}`;renderScores();const type=currentType();$("matchArea").classList.toggle("hidden",type!=="match");$("quizArea").classList.toggle("hidden",type!=="meaning");$("sentenceArea").classList.toggle("hidden",type!=="sentence");
+if(type==="match"){ $("roundIntro").textContent="Σύρε κάθε λέξη στη σωστή σημασία. Σε κινητό ή διαδραστικό πίνακα, πάτησε λέξη και μετά σημασία.";renderMatch();}
+if(type==="meaning"){ $("roundIntro").textContent="Διάβασε τη σημασία και διάλεξε τη λέξη που ταιριάζει.";renderQuiz();}
+if(type==="sentence"){ $("roundIntro").textContent="Συμπλήρωσε το κενό επιλέγοντας την κατάλληλη λέξη.";renderSentence();}
+timerId=setInterval(()=>{timeLeft--;$("timer").textContent=`⏱ ${timeLeft}″`;if(timeLeft<=0){clearInterval(timerId);finishRound("Ο χρόνος τελείωσε!");}},1000)}
+function renderMatch(){const subset=shuffle(vocab).slice(0,6);window.roundPairs=subset;const defs=shuffle(subset);$("words").innerHTML=subset.map((v,i)=>`<div class="tile word" draggable="true" tabindex="0" role="button" data-word="${i}"><span class="num">${i+1}</span>${v[0]}</div>`).join("");$("defs").innerHTML=defs.map(v=>{const i=subset.indexOf(v);return `<div class="tile definition" data-def="${i}" tabindex="0" role="button"><span class="num">${["Α","Β","Γ","Δ","Ε","ΣΤ"][i]}</span>${v[1]}</div>`}).join("");
+document.querySelectorAll(".word").forEach(el=>{el.addEventListener("dragstart",e=>{dragged=+el.dataset.word;el.classList.add("dragging")});el.addEventListener("dragend",()=>el.classList.remove("dragging"));el.addEventListener("click",()=>selectWord(el));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectWord(el)}})});
+document.querySelectorAll(".definition").forEach(el=>{el.addEventListener("dragover",e=>e.preventDefault());el.addEventListener("drop",e=>{e.preventDefault();tryMatch(dragged,+el.dataset.def,el)});el.addEventListener("click",()=>{if(selected!==null)tryMatch(selected,+el.dataset.def,el)});el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&selected!==null){e.preventDefault();tryMatch(selected,+el.dataset.def,el)}})});
+}
+function selectWord(el){if(el.classList.contains("matched"))return;document.querySelectorAll(".word").forEach(x=>x.classList.remove("selected"));selected=+el.dataset.word;el.classList.add("selected");$("feedback").textContent="Τώρα πάτησε τη σημασία που πιστεύεις ότι ταιριάζει."}
+function tryMatch(w,d,el){if(w===null||w===undefined)return;const word=document.querySelector(`.word[data-word="${w}"]`);if(!word||word.classList.contains("matched"))return;if(w===d){word.classList.add("matched");el.classList.add("matched");word.draggable=false;matched++;teams[active].score+=10;if(mode==="teams")active=(active+1)%teams.length;renderScores();beep(820,.16);$("feedback").textContent="✓ Σωστά! Κέρδισες 10 βαθμούς.";selected=null;if(matched===window.roundPairs.length)finishRound("Τέλεια! Όλες οι αντιστοιχίσεις είναι σωστές.");}else{el.classList.add("wrong");setTimeout(()=>el.classList.remove("wrong"),500);teams[active].score=Math.max(0,teams[active].score-2);if(mode==="teams")active=(active+1)%teams.length;renderScores();beep(220,.2);$("feedback").textContent="Δοκίμασε ξανά. Για τη λανθασμένη προσπάθεια αφαιρούνται 2 βαθμοί.";}}
+function renderQuiz(){const v=shuffle(vocab).slice(0,5);window.quizItems=v;window.quizIndex=0;showQuizQuestion();}
+function showQuizQuestion(){const v=window.quizItems[window.quizIndex];if(!v){finishRound("Ολοκλήρωσες τις ερωτήσεις!");return}const opts=shuffle([v[0],...shuffle(vocab.filter(x=>x!==v)).slice(0,2).map(x=>x[0])]);$("quizArea").innerHTML=`<div class="panel"><h2>Τι σημαίνει;</h2><p style="font-size:1.25rem;font-weight:800">${v[1]}</p>${opts.map(o=>`<button class="quizOption" style="display:block;width:100%;margin:9px 0;text-align:left" data-answer="${o}">${o}</button>`).join("")}</div>`;document.querySelectorAll(".quizOption").forEach(b=>b.onclick=()=>{document.querySelectorAll(".quizOption").forEach(x=>x.disabled=true);if(b.dataset.answer===v[0]){teams[active].score+=10;beep(820);$("feedback").textContent="Σωστά! +10 βαθμοί."}else{teams[active].score=Math.max(0,teams[active].score-2);beep(220);$("feedback").textContent=`Η σωστή απάντηση είναι: ${v[0]}.`}if(mode==="teams")active=(active+1)%teams.length;renderScores();setTimeout(()=>{window.quizIndex++;showQuizQuestion()},850)})}
+function renderSentence(){window.sentenceItems=shuffle(sentenceQs).slice(0,5);window.sentenceIndex=0;showSentenceQuestion()}
+function showSentenceQuestion(){const q=window.sentenceItems[window.sentenceIndex];if(!q){finishRound("Ολοκλήρωσες τις προτάσεις!");return}const opts=shuffle(q.opts);$("sentenceArea").innerHTML=`<div class="panel"><h2>Συμπλήρωσε σωστά την πρόταση</h2><p style="font-size:1.25rem;font-weight:800">${q.q}</p>${opts.map(o=>`<button class="quizOption" style="display:block;width:100%;margin:9px 0;text-align:left" data-answer="${o}">${o}</button>`).join("")}</div>`;document.querySelectorAll(".quizOption").forEach(b=>b.onclick=()=>{document.querySelectorAll(".quizOption").forEach(x=>x.disabled=true);if(b.dataset.answer===q.a){teams[active].score+=10;beep(820);$("feedback").textContent="Μπράβο! +10 βαθμοί."}else{teams[active].score=Math.max(0,teams[active].score-2);beep(220);$("feedback").textContent=`Η σωστή λέξη είναι: ${q.a}.`}if(mode==="teams")active=(active+1)%teams.length;renderScores();setTimeout(()=>{window.sentenceIndex++;showSentenceQuestion()},850)})}
+function finishRound(msg){clearInterval(timerId);$("feedback").textContent=msg;beep(900,.22);$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=(roundType==="mix"&&round<2)?"Επόμενος γύρος ➜":"Αποτελέσματα 🏆"}
+function next(){if(roundType==="mix"&&round<2){round++;startRound()}else showResults()}
+function showResults(){clearInterval(timerId);$("game").classList.add("hidden");$("result").classList.remove("hidden");const sorted=[...teams].sort((a,b)=>b.score-a.score);$("finalScores").innerHTML=sorted.map((t,i)=>`<div class="score" style="margin:8px auto;max-width:440px"><b>${i===0?"🥇":i===1?"🥈":"🏅"} ${t.$name}</b><strong>${t.score}</strong><small>βαθμοί</small></div>`).join("")}
+$("startBtn").onclick=start;$("nextBtn").onclick=next;$("restartBtn").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden");clearInterval(timerId)};$("againBtn").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden")};$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊 Ήχος: ενεργός":"🔇 Ήχος: ανενεργός";$("soundBtn").setAttribute("aria-pressed",sound)};
+</script>
+</body>
+</html>
